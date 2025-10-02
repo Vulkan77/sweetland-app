@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Registrar Producto{% endblock %}
+
+{% block content %}
+<h1>Registrar Producto</h1>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <p>{{ form.nombre.label }} {{ form.nombre() }}</p>
+  <p>{{ form.categoria.label }} {{ form.categoria() }}</p>
+  <p>{{ form.precio.label }} {{ form.precio() }}</p>
+  <p>{{ form.imagen.label }} {{ form.imagen() }}</p>
+  <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}

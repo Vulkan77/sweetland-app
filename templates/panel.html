@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block title %}Panel Administrativo{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/panel.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>Panel Admin</h2>
+    <ul>
+      <li><a href="javascript:void(0)" onclick="mostrarSeccion('usuarios')">Usuarios</a></li>
+      <li><a href="javascript:void(0)" onclick="mostrarSeccion('productos')">Productos</a></li>
+      <li><a href="javascript:void(0)" onclick="mostrarSeccion('pedidos')">Pedidos</a></li>
+      <li><a href="javascript:void(0)" onclick="mostrarSeccion('ingredientes')">Ingredientes</a></li>
+      <li><a href="javascript:void(0)" onclick="mostrarSeccion('recetas')">Recetas</a></li>
+      <li><a href="javascript:void(0)" onclick="mostrarSeccion('resenas')">Reseñas</a></li>
+      <li><a href="javascript:void(0)" onclick="mostrarSeccion('pagos')">Pagos</a></li>
+    </ul>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="dashboard-main">
+    <h1>Panel Administrativo</h1>
+
+    <!-- Usuarios -->
+    <section id="usuarios" class="tabla-seccion" style="display:none;">
+      <h2>Usuarios</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Teléfono</th><th>Dirección</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in usuarios %}
+            <tr>
+              <td>{{ u.id_usuario }}</td>
+              <td>{{ u.nombre }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.rol }}</td>
+              <td>{{ u.telefono }}</td>
+              <td>{{ u.direccion }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="tabla-seccion" style="display:none;">
+      <h2>Productos</h2>
+      <a class="btn-agregar" href="{{ url_for('registrar_producto') }}">+ Registrar Producto</a>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Imagen</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in productos %}
+            <tr>
+              <td>{{ p.id_producto }}</td>
+              <td>{{ p.nombre }}</td>
+              <td>{{ p.categoria }}</td>
+              <td>${{ p.precio }}</td>
+              <td>{{ p.imagen }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pedidos -->
+<section id="pedidos" class="tabla-seccion" style="display:none;">
+  <h2>Pedidos</h2>
+  <div class="pedidos-container">
+    {% for pe in pedidos %}
+    <div class="pedido-card">
+      <div class="pedido-header" onclick="toggleDetalles({{ pe.id_pedido }})">
+        <span><strong>ID:</strong> {{ pe.id_pedido }}</span>
+        <span><strong>Cliente:</strong> {{ pe.usuario.nombre }}</span>
+        <span><strong>Fecha:</strong> {{ pe.fecha_pedido }}</span>
+        <span><strong>Total:</strong> ${{ pe.total }}</span>
+      </div>
+      <div id="detalles-{{ pe.id_pedido }}" class="pedido-detalles" style="display:none;">
+        <p><strong>Dirección:</strong> {{ pe.direccion }}</p>
+        <p><strong>Teléfono:</strong> {{ pe.telefono }}</p>
+        <table class="detalle-table">
+          <thead>
+            <tr>
+              <th>Producto</th><th>Cantidad</th><th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for dp in detalle_pedidos %}
+              {% if dp.pedido_id == pe.id_pedido %}
+              <tr>
+                <td>{{ dp.producto.nombre }}</td>
+                <td>{{ dp.cantidad }}</td>
+                <td>${{ dp.subtotal }}</td>
+              </tr>
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+    <!-- Ingredientes -->
+    <section id="ingredientes" class="tabla-seccion" style="display:none;">
+      <h2>Ingredientes</h2>
+      <a class="btn-agregar" href="{{ url_for('registrar_ingrediente') }}">+ Registrar Ingrediente</a>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Nombre</th><th>Unidad</th><th>Cantidad</th><th>Costo Unitario</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in ingredientes %}
+            <tr>
+              <td>{{ i.id_ingrediente }}</td>
+              <td>{{ i.nombre }}</td>
+              <td>{{ i.unidad }}</td>
+              <td>{{ i.cantidad }}</td>
+              <td>${{ i.costo_unitario }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Recetas -->
+    <section id="recetas" class="tabla-seccion" style="display:none;">
+      <h2>Recetas</h2>
+      <a class="btn-agregar" href="{{ url_for('registrar_receta') }}">+ Registrar Receta</a>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Producto ID</th><th>Ingrediente ID</th><th>Cantidad Necesaria</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in recetas %}
+            <tr>
+              <td>{{ r.id_receta }}</td>
+              <td>{{ r.id_producto }}</td>
+              <td>{{ r.id_ingrediente }}</td>
+              <td>{{ r.cantidad_necesaria }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section id="resenas" class="tabla-seccion" style="display:none;">
+      <h2>Reseñas</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Usuario ID</th><th>Producto ID</th><th>Calificación</th><th>Comentario</th><th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for res in resenas %}
+            <tr>
+              <td>{{ res.id_resena }}</td>
+              <td>{{ res.usuario_id }}</td>
+              <td>{{ res.producto_id }}</td>
+              <td>{{ res.calificacion }}</td>
+              <td>{{ res.comentario }}</td>
+              <td>{{ res.fecha }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pagos -->
+    <section id="pagos" class="tabla-seccion" style="display:none;">
+      <h2>Pagos</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Pedido ID</th><th>Método</th><th>Monto</th><th>Fecha Pago</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in pagos %}
+            <tr>
+              <td>{{ p.id_pago }}</td>
+              <td>{{ p.id_pedido }}</td>
+              <td>{{ p.metodo }}</td>
+              <td>${{ p.monto }}</td>
+              <td>{{ p.fecha_pago }}</td>
+              <td>{{ p.estado }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Scripts -->
+<script>
+  function mostrarSeccion(id) {
+    document.querySelectorAll('.tabla-seccion').forEach(seccion => {
+      seccion.style.display = 'none';
+    });
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function toggleDetalles(id_pedido) {
+    const filaDetalles = document.getElementById(`detalles-${id_pedido}`);
+    if(filaDetalles.style.display === 'none'){
+      filaDetalles.style.display = 'table-row';
+    } else {
+      filaDetalles.style.display = 'none';
+    }
+  }
+
+  // Opcional: mostrar la primera sección al cargar la página
+  document.addEventListener('DOMContentLoaded', () => {
+    mostrarSeccion('usuarios');
+  });
+</script>
+{% endblock %}

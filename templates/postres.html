@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Postres{% endblock %}
+
+{% block content %}
+<section id="page-header">
+  <h1>Postres Dulces</h1>
+</section>
+
+<div class="galeria-productos">
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/galletaschocolate.jpg') }}" alt="Galletas de Chocolate">
+    <h3>Galletas de Chocolate</h3>
+    <p>Suaves y crocantes, con chips de chocolate.</p>
+    <button class="btn-agregar" onclick="addToCart('Galletas de Chocolate', 3000)">Agregar al carrito</button>
+  </div>
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/cupcakevainilla.jpg') }}" alt="Cupcake Vainilla">
+    <h3>Cupcake Vainilla</h3>
+    <p>Cupcakes esponjosos con cobertura de crema de vainilla.</p>
+    <button class="btn-agregar" onclick="addToCart('Cupcake Vainilla', 4000)">Agregar al carrito</button>
+  </div>
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/macarons.jpg') }}" alt="Macarons">
+    <h3>Macarons</h3>
+    <p>Delicados macarons franceses, variedad de sabores.</p>
+    <button class="btn-agregar" onclick="addToCart('Macarons', 5000)">Agregar al carrito</button>
+  </div>
+</div>
+
+<a href="{{ url_for('carrito') }}" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+<script src="{{ url_for('static', filename='js/carrito.js') }}"></script>
+{% endblock %}

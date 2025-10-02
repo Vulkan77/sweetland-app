@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Tortas{% endblock %}
+
+{% block content %}
+<section id="page-header">
+  <h1>Nuestras Tortas</h1>
+</section>
+
+<div class="galeria-productos">
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/torta rosa.jpg') }}" alt="Torta Rosa">
+    <h3>Torta Rosa</h3>
+    <p>Torta decorada con rosas en crema, ideal para celebraciones femeninas.</p>
+    <button class="btn-agregar" onclick="addToCart('Torta Rosa', 70000)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/tortapersonalizada.jpg') }}" alt="Torta Personalizada">
+    <h3>Torta Personalizada</h3>
+    <p>Diseño exclusivo hecho a mano según tu temática favorita.</p>
+    <button class="btn-agregar" onclick="addToCart('Torta Personalizada', 75000)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/tortapersonalizadahellokitty.jpg') }}" alt="Torta Hello Kitty">
+    <h3>Torta Hello Kitty</h3>
+    <p>Perfecta para cumpleaños infantiles. Encanto y ternura en cada capa.</p>
+    <button class="btn-agregar" onclick="addToCart('Torta Hello Kitty', 73000)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/tortahappybirthday.jpg') }}" alt="Torta Happy Birthday">
+    <h3>Torta Happy Birthday</h3>
+    <p>Decoración colorida con mensaje especial de cumpleaños.</p>
+    <button class="btn-agregar" onclick="addToCart('Torta Happy Birthday', 72000)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/tortasonic.jpg') }}" alt="Torta Sonic">
+    <h3>Torta Sonic</h3>
+    <p>Torta temática de Sonic, ideal para fans del personaje veloz.</p>
+    <button class="btn-agregar" onclick="addToCart('Torta Sonic', 74000)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/tortaauyama.jpg') }}" alt="Torta de Auyama">
+    <h3>Torta de Auyama</h3>
+    <p>Deliciosa torta tradicional con bocadillo y queso, sabor casero.</p>
+    <button class="btn-agregar" onclick="addToCart('Torta de Auyama', 69000)">Agregar al carrito</button>
+  </div>
+</div>
+
+<a href="{{ url_for('carrito') }}" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+<script src="{{ url_for('static', filename='js/carrito.js') }}"></script>
+{% endblock %}

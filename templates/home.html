@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Sweetland By Anny{% endblock %}
+
+{% block content %}
+<main class="wrapper">
+
+  <!-- SLIDER -->
+  <div class="slider">
+    <div class="slides">
+      <div class="slide"><img src="{{ url_for('static', filename='img/tortapersonalizadahellokitty.jpg') }}" class="imgslide"></div>
+      <div class="slide"><img src="{{ url_for('static', filename='img/brownies_onepiece2.jpg') }}" class="imgslide"></div>
+      <div class="slide"><img src="{{ url_for('static', filename='img/fresas2.jpg') }}" class="imgslide"></div>
+      <div class="slide"><img src="{{ url_for('static', filename='img/diadelamadre.jpg') }}" class="imgslide"></div>
+      <div class="slide"><img src="{{ url_for('static', filename='img/cookies_rellenas.jpg') }}" class="imgslide"></div>
+      <div class="slide"><img src="{{ url_for('static', filename='img/cupcakes.jpg') }}" class="imgslide"></div>
+    </div>
+  </div>
+
+  <!-- FRASE + LISTA + VIDEO -->
+  <section class="order">
+    <div class="contenedor">
+      <h1 class="texto">Donde los sueños se combinan con el dulce</h1>
+      <ul class="content">
+        <li>Tortas personalizadas para cualquier evento</li>
+        <li>Brownies</li>
+        <li>Tortas de auyama (con queso y bocadillo)</li>
+        <li>Cupcakes</li>
+        <li>Paletas</li>
+      </ul>
+    </div>
+
+    <div class="contenedor1">
+      <h2 class="personal">Pastelería y Detalles</h2>
+      <p class="texto2">Tortas y pasteles personalizados</p>
+      <video src="{{ url_for('static', filename='videos/PASTEL.mp4') }}" controls autoplay></video>
+    </div>
+  </section>
+
+  <!-- TÍTULO PRODUCTOS -->
+  <div class="Title-Variedad-de-productos">
+    <h5 class="small-title">Variedad de</h5>
+    <h2 class="Title-producto">Producto</h2>
+  </div>
+
+  <!-- TARJETAS PRODUCTOS -->
+  <section class="categoria">
+    {% for categoria, productos in productos_por_categoria.items() %}
+      {% for producto in productos %}
+        <div class="tarjeta">
+          <img src="{{ url_for('static', filename='img/' + producto.imagen) }}" alt="{{ producto.nombre }}" class="image"/>
+          <div class="overlay1">
+            <div class="texto1">{{ producto.descripcion }}</div>
+          </div>
+          <h5>{{ producto.nombre }}</h5>
+          <a class="explorar" href="{{ url_for('productos_categoria', categoria=categoria) }}">Explorar</a>
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

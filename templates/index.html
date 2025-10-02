@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios - Sweetland By Anny</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 🔔 Bloque de mensajes flash -->
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+          {% if mensajes %}
+            <div class="flash-messages">
+              {% for categoria, mensaje in mensajes %}
+                <div class="alert alert-{{ categoria }}">
+                  {{ mensaje }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        
+        <h1>Usuarios registrados</h1>
+        <a href="{{ url_for('registrar') }}">
+            <button>➕ Registrar nuevo usuario</button>
+        </a>
+        <ul>
+            {% if usuarios %}
+                {% for usuario in usuarios %}
+                    <li>
+                        <strong>{{ usuario.nombre }}</strong> - {{ usuario.email }} ({{ usuario.rol }})
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li>No hay usuarios registrados.</li>
+            {% endif %}
+        </ul>
+    </div>
+
+
+</body>
+</html>

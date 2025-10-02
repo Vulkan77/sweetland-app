@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Detalle Pedido{% endblock %}
+
+{% block content %}
+<h1>Detalle Pedido #{{ pedido.id_pedido }}</h1>
+<p><strong>Fecha:</strong> {{ pedido.fecha_pedido.strftime('%Y-%m-%d %H:%M') }}</p>
+<p><strong>Total:</strong> ${{ pedido.total }}</p>
+
+<h2>Productos</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for detalle in detalles %}
+        <tr>
+            <td>{{ detalle.producto.nombre }}</td>
+            <td>{{ detalle.cantidad }}</td>
+            <td>${{ detalle.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('perfil') }}">Volver a mi perfil</a>
+{% endblock %}

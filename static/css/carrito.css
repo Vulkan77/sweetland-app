@@ -1,0 +1,175 @@
+/* --- Carrito de compras --- */
+#carrito-section {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff0fb;
+  padding: 20px;
+}
+
+#carrito-section h1 {
+  margin-left: 20px;
+  color: #a155b9;
+}
+
+#carrito-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+#carrito-section li {
+  margin-left: 20px;
+  background: #fff;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#carrito-section .acciones {
+  margin-top: 20px;
+  margin-left: 20px;
+}
+
+#carrito-section p {
+  margin-left: 20px;
+}
+
+#carrito-section .btn {
+  padding: 10px 15px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#carrito-section .btn-finalizar {
+  background-color: #ff69b4; /* rosa */
+  color: white;
+  padding: 10px 20px;
+  margin-right: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+#carrito-section .btn-finalizar:hover {
+  background-color: #ff85c1;
+  transform: scale(1.05);
+}
+
+#carrito-section .btn-vaciar {
+  background-color: #ccc; /* gris */
+  color: black;
+  padding: 10px 20px;
+  margin-right: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+#carrito-section .btn-vaciar:hover {
+  background-color: #aaa;
+  transform: scale(1.05);
+}
+
+/* Loader */
+#carrito-section #loader {
+  text-align: center;
+  margin: 50px 0;
+}
+
+#carrito-section #loader img {
+  width: 150px;
+}
+
+#carrito-section #loader p {
+  margin-top: 10px;
+  color: #d63384;
+  font-weight: bold;
+}
+
+/* Contenido carrito inicialmente oculto */
+#carrito-section #contenido-carrito {
+  display: none;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #carrito-section .acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-left: 0;
+  }
+
+  #carrito-section .acciones button {
+    width: 100%;
+  }
+}
+
+/* Modal overlay */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 1001; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%;
+  overflow: auto; 
+  background-color: rgba(0,0,0,0.5);
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto; 
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Close button */
+.modal-content .close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Inputs */
+#pedido-form input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Submit button */
+#pedido-form button {
+  background-color: #ff69b4;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#pedido-form button:hover {
+  background-color: #ff85c1;
+}

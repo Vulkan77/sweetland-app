@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Registrar Receta{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h1>Registrar Receta</h1>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    
+    <div class="form-group">
+      {{ form.id_producto.label }}<br>
+      {{ form.id_producto(class="form-control") }}
+    </div>
+
+    <div class="form-group">
+      {{ form.id_ingrediente.label }}<br>
+      {{ form.id_ingrediente(class="form-control") }}
+    </div>
+
+    <div class="form-group">
+      {{ form.cantidad_necesaria.label }}<br>
+      {{ form.cantidad_necesaria(class="form-control") }}
+    </div>
+
+    <div class="form-group">
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+</div>
+{% endblock %}

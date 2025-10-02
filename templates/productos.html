@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+<section id="page-header">
+  <h1>
+    {% if categoria == 'tortas' %}
+      Nuestras Tortas
+    {% elif categoria == 'postres' %}
+      Postres Dulces
+    {% elif categoria == 'detalles' %}
+      Detalles Especiales
+    {% else %}
+      Productos
+    {% endif %}
+  </h1>
+</section>
+
+<div class="galeria-productos">
+  {% for producto in productos %}
+    <div class="producto">
+      <img src="{{ url_for('static', filename='img/' ~ producto.imagen) }}" alt="{{ producto.nombre }}">
+      <h3>{{ producto.nombre }}</h3>
+      <p>{{ producto.descripcion }}</p>
+      <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+      <button class="btn-agregar" 
+              onclick='addToCart([{{ producto.nombre|tojson|safe }}, {{ producto.precio }}, {{ producto.id_producto }}])'>
+        Agregar al carrito
+      </button>
+    </div>
+  {% else %}
+    <p>No hay productos en esta categoría.</p>
+  {% endfor %}
+</div>
+
+<a href="{{ url_for('carrito') }}" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+<script src="{{ url_for('static', filename='js/carrito.js') }}"></script>
+{% endblock %}

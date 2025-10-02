@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Perfil{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/perfil.css') }}">
+
+<section id="perfil-section">
+  <h1>Mi Perfil</h1>
+
+  <div class="perfil-container">
+    <!-- Información del usuario -->
+    <div class="info-usuario">
+      <h2>Datos personales</h2>
+      <p><strong>Nombre:</strong> {{ current_user.nombre }}</p>
+      <p><strong>Email:</strong> {{ current_user.email }}</p>
+      <p><strong>Teléfono:</strong> {{ current_user.telefono }}</p>
+      <p><strong>Dirección:</strong> {{ current_user.direccion }}</p>
+      <p><strong>Rol:</strong> {{ current_user.rol }}</p>
+      <p><strong>Fecha de registro:</strong> {{ current_user.fecha_registro.strftime('%d/%m/%Y') }}</p>
+    </div>
+
+    <!-- Pedidos del usuario -->
+    <div class="pedidos-usuario">
+      <h2>Mis Pedidos</h2>
+      {% if pedidos %}
+        <ul class="lista-pedidos">
+          {% for pedido in pedidos %}
+            <li class="pedido">
+              <p><strong>ID Pedido:</strong> {{ pedido.id_pedido }}</p>
+              <p><strong>Fecha:</strong> {{ pedido.fecha_pedido.strftime('%d/%m/%Y %H:%M') }}</p>
+              <p><strong>Total:</strong> ${{ pedido.total }}</p>
+              <details>
+                <summary>Detalles del pedido</summary>
+                <ul>
+                  {% for detalle in pedido.detalles %}
+                    <li>{{ detalle.cantidad }} x {{ detalle.producto.nombre }} - ${{ detalle.subtotal }}</li>
+                  {% endfor %}
+                </ul>
+              </details>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No tienes pedidos aún.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

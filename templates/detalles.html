@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Detalles{% endblock %}
+
+{% block content %}
+<section id="page-header">
+  <h1>Detalles Especiales</h1>
+</section>
+
+<div class="galeria-productos">
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/detallepersonalizado.jpg') }}" alt="Detalle Personalizado">
+    <h3>Detalle Personalizado</h3>
+    <p>Incluye postres y decoraciones hechas a medida.</p>
+    <button class="btn-agregar" onclick="addToCart('Detalle Personalizado', 60000)">Agregar al carrito</button>
+  </div>
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/caja-sorpresa.jpg') }}" alt="Caja Sorpresa">
+    <h3>Caja Sorpresa</h3>
+    <p>Detalle especial con variedad de dulces dentro de una caja decorativa.</p>
+    <button class="btn-agregar" onclick="addToCart('Caja Sorpresa', 55000)">Agregar al carrito</button>
+  </div>
+  <div class="producto">
+    <img src="{{ url_for('static', filename='img/arreglo-mini.jpg') }}" alt="Arreglo Mini">
+    <h3>Arreglo Mini</h3>
+    <p>Pequeño detalle decorativo para eventos y regalos.</p>
+    <button class="btn-agregar" onclick="addToCart('Arreglo Mini', 40000)">Agregar al carrito</button>
+  </div>
+</div>
+
+<a href="{{ url_for('carrito') }}" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+<script src="{{ url_for('static', filename='js/carrito.js') }}"></script>
+{% endblock %}

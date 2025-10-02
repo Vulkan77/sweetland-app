@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+instance/
+*.sqlite3
+
+# Flask
+*.log
+
+# VS Code
+.vscode/
+
+# Node (para React futuro)
+node_modules/
+dist/
+build/
+.env

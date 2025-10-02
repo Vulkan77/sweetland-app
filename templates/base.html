@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Sweetland By Anny{% endblock %}</title>
+
+  <!-- CSS global -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/globalestilos.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Bloque para CSS adicional por página -->
+  {% block head %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- Header con logo y menú -->
+  <header id="home">
+    <img src="{{ url_for('static', filename='img/logo-fotor-2025071492551.png') }}" alt="Logo" class="logo"/>
+  <nav id="menu">
+    <ul>
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="{{ url_for('aboutus') }}">Sobre nosotros</a></li>
+    <li id="submenu">
+      <a href="#">Nuestros productos</a>
+      <ul class="dropdown">
+        <li><a href="{{ url_for('productos_categoria', categoria='tortas') }}">Tortas</a></li>
+        <li><a href="{{ url_for('productos_categoria', categoria='postres') }}">Postres</a></li>
+        <li><a href="{{ url_for('productos_categoria', categoria='detalles') }}">Detalles</a></li>
+      </ul>
+    </li>
+    <li><a href="{{ url_for('contactenos') }}">Contáctenos</a></li>
+
+    {% if current_user.is_authenticated %}
+      {% if current_user.rol == 'admin' %}
+        <li><a href="{{ url_for('panel') }}">Panel Administrativo</a></li>
+        <li><a href="{{ url_for('usuarios') }}">Usuarios</a></li>
+        <li><a href="{{ url_for('logout') }}">Cerrar sesión</a></li>
+      {% elif current_user.rol == 'empleado' %}
+        <li><a href="{{ url_for('panel') }}">Panel Administrativo</a></li>
+        <li><a href="{{ url_for('ver_pedidos') }}">Pedidos</a></li>
+        <li><a href="{{ url_for('logout') }}">Cerrar sesión</a></li>
+      {% else %}
+        <!-- Cliente -->
+        <li><a href="{{ url_for('perfil') }}">Mi Perfil</a></li>
+        <li><a href="{{ url_for('logout') }}">Cerrar sesión</a></li>
+      {% endif %}
+    {% else %}
+      <li><a href="{{ url_for('login') }}" class="btn-login">Login</a></li>
+      <li><a href="{{ url_for('registrar') }}" class="btn-registro">Registro</a></li>
+    {% endif %}
+  </ul>
+</nav>
+
+  </header>
+
+  <!-- Contenido dinámico -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Sweetland By Anny © 2025</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+  <!-- Redes sociales -->
+  <div class="social-floating">
+    <a href="https://www.instagram.com/sweet_landbga" class="fa fa-instagram" target="_blank" title="Instagram"></a>
+    <a href="https://wa.me/573332422608" class="fa fa-whatsapp" target="_blank" title="WhatsApp"></a>
+  </div>
+
+</body>
+</html>
